@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sauber Composter – Solusi Cepat Mengolah Sampah Organik</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts: Syne (Display) + DM Sans (Body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & ROOT VARIABLES
+    ============================================================ */
+    :root {
+      --navy:       #2D3730; /* Dark Charcoal Green / Earthy Black */
+      --blue:       #8A7356; /* Earthy Wood/Sand */
+      --blue-light: #F4F1ED;
+      --emerald:    #4A6B48; /* Muted natural leaf green */
+      --emerald-dk: #334A32;
+      --emerald-lt: #EAF0EA;
+      --gray-50:    #FAF9F6; /* Warm off-white */
+      --gray-100:   #F3EFE9;
+      --gray-200:   #E5E0D8;
+      --gray-400:   #A39E93;
+      --gray-600:   #68645C;
+      --gray-800:   #3B3A36;
+      --white:      #FFFFFF;
+
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+      --radius-xl:  32px;
+
+      --shadow-card: 0 4px 24px rgba(45, 55, 48, 0.08);
+      --shadow-hover: 0 12px 40px rgba(45, 55, 48, 0.12);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       BASE STYLES
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--gray-800);
+      background: var(--white);
+      overflow-x: hidden;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p { color: var(--gray-600); }
+
+    a { text-decoration: none; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald-dk);
+      background: var(--emerald-lt);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 580px;
+    }
+
+    .section-pad { padding: 120px 0; }
+
+    .divider-line {
+      width: 48px;
+      height: 4px;
+      background: var(--emerald);
+      border-radius: 4px;
+      margin: 0 auto 28px;
+    }
+
+    /* Fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #mainNav {
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+      padding-top: 20px;
+      padding-bottom: 20px;
+      background: transparent;
+    }
+
+    #mainNav.scrolled {
+      background: rgba(255, 255, 255, 0.97) !important;
+      box-shadow: 0 1px 24px rgba(11, 30, 61, 0.10);
+      padding-top: 12px;
+      padding-bottom: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar-brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy) !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color var(--transition);
+    }
+    #mainNav.scrolled .navbar-brand { color: var(--navy) !important; }
+
+    .brand-dot {
+      width: 10px; height: 10px;
+      background: var(--emerald);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray-600) !important;
+      padding: 6px 14px !important;
+      border-radius: 6px;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-link:hover { color: var(--navy) !important; background: var(--gray-100); }
+
+    #mainNav.scrolled .nav-link { color: var(--gray-600) !important; }
+    #mainNav.scrolled .nav-link:hover { color: var(--navy) !important; background: var(--gray-100); }
+
+    .nav-cta {
+      background: var(--emerald) !important;
+      color: var(--white) !important;
+      padding: 7px 18px !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--emerald-dk) !important; }
+
+    .navbar-toggler { border: none !important; }
+    .navbar-toggler:focus { box-shadow: none !important; }
+    .navbar-toggler-icon {
+      filter: brightness(0) invert(1);
+      transition: filter var(--transition);
+    }
+    #mainNav.scrolled .navbar-toggler-icon { filter: none; }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #beranda {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--gray-50);
+    }
+
+    /* Geometric background pattern */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(138, 115, 86, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(74, 107, 72, 0.05) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(45, 55, 48, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 55, 48, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Floating orbs */
+    .orb {
+      display: none;
+    }
+    .orb-1 {
+      width: 320px; height: 320px;
+      background: var(--blue);
+      top: -80px; right: 10%;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 200px; height: 200px;
+      background: var(--emerald);
+      bottom: 10%; left: 5%;
+      animation-delay: 3s;
+    }
+    .orb-3 {
+      width: 140px; height: 140px;
+      background: var(--emerald);
+      top: 40%; right: 30%;
+      animation-delay: 5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5, 150, 105, 0.15);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      color: var(--emerald-lt);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-badge .dot-live {
+      width: 8px; height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero-title .accent { color: var(--emerald); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--gray-600);
+      max-width: 540px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-hero-primary {
+      background: var(--emerald);
+      color: var(--white);
+      border: none;
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+    }
+    .btn-hero-primary:hover {
+      background: var(--emerald-dk);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+      color: var(--white);
+    }
+
+    .btn-hero-secondary {
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--gray-200);
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-hero-secondary:hover {
+      background: var(--gray-100);
+      transform: translateY(-2px);
+      color: var(--navy);
+    }
+
+    /* Hero Stats Strip */
+    .hero-stats {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--gray-200);
+      padding-top: 40px;
+      margin-top: 60px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-stat-item { }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--emerald); }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      margin-top: 4px;
+    }
+
+    /* Product visual placeholder */
+    .hero-product-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-product-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 32px;
+      max-width: 400px;
+      width: 100%;
+      position: relative;
+    }
+    .product-image-wrap {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gray-200);
+    }
+    .product-img-main {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      transition: transform 0.5s ease;
+    }
+    .hero-product-card:hover .product-img-main {
+      transform: scale(1.05);
+    }
+
+    .product-specs-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .spec-chip {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .spec-chip i { font-size: 1.3rem; color: var(--emerald); display: block; margin-bottom: 4px; }
+    .spec-chip span { font-size: 0.7rem; color: var(--gray-600); }
+
+    /* IoT pulse animation on card */
+    .iot-badge {
+      position: absolute;
+      top: -12px; right: 20px;
+      background: var(--blue);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    /* ============================================================
+       LATAR BELAKANG SECTION
+    ============================================================ */
+    #latar-belakang {
+      background: var(--gray-50);
+      position: relative;
+      overflow: hidden;
+    }
+    #latar-belakang::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--emerald);
+    }
+
+    .problem-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--gray-200);
+      height: 100%;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--emerald);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      transform-origin: left;
+    }
+    .problem-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+    .problem-card:hover::before { transform: scaleX(1); }
+
+    .problem-icon {
+      width: 64px; height: 64px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+    }
+    .problem-icon.danger { background: #FDE2E2; color: #B91C1C; }
+    .problem-icon.warning { background: #FEF3C7; color: #B45309; }
+
+    .stat-highlight {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .stat-highlight.red { color: #B91C1C; }
+    .stat-highlight.amber { color: #B45309; }
+
+    .urgency-banner {
+      background: linear-gradient(135deg, var(--navy), #1E40AF);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .urgency-banner::before {
+      content: '"';
+      position: absolute;
+      font-size: 12rem;
+      font-family: Georgia, serif;
+      color: rgba(255,255,255,0.04);
+      top: -20px; left: 20px;
+      line-height: 1;
+    }
+    .urgency-badge {
+      background: rgba(220,38,38,0.2);
+      border: 1px solid rgba(220,38,38,0.4);
+      color: #FCA5A5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+    .urgency-banner h3 {
+      font-size: 1.4rem;
+      color: white;
+      margin-bottom: 10px;
+    }
+    .urgency-banner p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* ============================================================
+       SOLUSI PRODUK SECTION
+    ============================================================ */
+    #solusi-kami { background: var(--white); }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      background: var(--white);
+    }
+
+    .feature-icon-wrap {
+      width: 56px; height: 56px;
+      background: var(--emerald-lt);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      color: var(--emerald);
+      margin-bottom: 18px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .feature-card:hover .feature-icon-wrap {
+      background: var(--emerald);
+      color: white;
+    }
+
+    .feature-card h5 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .feature-card p { font-size: 0.88rem; margin: 0; }
+
+    /* Price CTA box */
+    .price-highlight {
+      background: var(--navy);
+      border-radius: var(--radius-xl);
+      padding: 48px 32px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .price-highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--white);
+    }
+    .price-period {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .price-tag {
+      display: inline-block;
+      background: rgba(5, 150, 105, 0.15);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      color: var(--emerald-lt);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .price-features { list-style: none; padding: 0; margin: 28px 0; text-align: left; }
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .price-features li i { color: var(--emerald); flex-shrink: 0; margin-top: 2px; }
+    .btn-preorder {
+      background: var(--emerald);
+      color: white;
+      border: none;
+      padding: 15px 36px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 100%;
+      transition: background var(--transition), transform var(--transition);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+    .btn-preorder:hover {
+      background: var(--emerald-dk);
+      transform: translateY(-2px);
+      color: white;
+    }
+
+    /* ============================================================
+       CARA KERJA SECTION
+    ============================================================ */
+    #cara-kerja {
+      background: var(--gray-50);
+      position: relative;
+    }
+
+    .steps-connector {
+      display: none;
+    }
+
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--gray-200);
+      height: 100%;
+      position: relative;
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+    .step-number {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px; height: 36px;
+      background: var(--blue);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(26,86,219,0.4);
+    }
+
+    .step-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--blue-light), var(--emerald-lt));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      color: var(--navy);
+      margin: 24px auto 20px;
+    }
+    .step-card h5 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .step-card p { font-size: 0.88rem; margin: 0; }
+
+    /* Arrow connector between steps (desktop) */
+    @media (min-width: 992px) {
+      .step-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray-400);
+        font-size: 1.5rem;
+        padding-top: 60px;
+      }
+    }
+
+    /* Telegram notification visual */
+    .telegram-card {
+      background: var(--navy);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      max-width: 280px;
+      margin: 24px auto 0;
+    }
+    .tg-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tg-avatar {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+    }
+    .tg-name { font-weight: 600; color: white; font-size: 0.85rem; }
+    .tg-sub { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+    .tg-bubble {
+      background: rgba(255,255,255,0.06);
+      border-radius: 0 12px 12px 12px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.5;
+    }
+    .tg-bubble .tg-time { font-size: 0.65rem; color: rgba(255,255,255,0.3); margin-top: 6px; text-align: right; }
+
+    /* ============================================================
+       KEUNGGULAN SECTION
+    ============================================================ */
+    #keunggulan { background: var(--white); }
+
+    .advantage-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-200);
+      background: var(--gray-50);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .advantage-item:hover { background: var(--white); transform: translateX(4px); box-shadow: var(--shadow-card); }
+
+    .adv-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .adv-icon.blue { background: var(--blue-light); color: var(--blue); }
+    .adv-icon.green { background: var(--emerald-lt); color: var(--emerald-dk); }
+
+    .adv-text h5 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .adv-text p { font-size: 0.85rem; margin: 0; }
+
+    .buyback-card {
+      background: linear-gradient(135deg, var(--emerald-lt), #e0f7ef);
+      border: 2px solid var(--emerald);
+      border-radius: var(--radius-xl);
+      padding: 48px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .buyback-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(5, 150, 105, 0.15);
+    }
+    .buyback-card h3 {
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .buyback-card p { color: var(--gray-600); font-size: 0.95rem; }
+
+    .buyback-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .buyback-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .buyback-num {
+      width: 30px; height: 30px;
+      background: var(--emerald);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .buyback-step p { font-size: 0.88rem; margin: 0; padding-top: 4px; }
+
+    /* ============================================================
+       TIM SECTION
+    ============================================================ */
+    #tim { background: var(--gray-50); }
+
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--gray-200);
+      transition: transform var(--transition), box-shadow var(--transition);
+      height: 100%;
+    }
+    .team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+
+    .team-img-wrap {
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f0f0f0 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .team-img-wrap img {
+      width: auto;
+      max-width: 100%;
+      height: 95%;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+    }
+    .team-card:hover .team-img-wrap img { transform: scale(1.05); }
+
+    .team-role-badge {
+      position: absolute;
+      bottom: 14px; left: 14px;
+      background: var(--navy);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      backdrop-filter: blur(8px);
+    }
+
+    .team-body {
+      padding: 24px;
+    }
+    .team-body h5 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .team-body .team-title {
+      font-size: 0.82rem;
+      color: var(--blue);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .team-body p { font-size: 0.84rem; margin: 0; }
+
+    .team-social {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .social-btn {
+      width: 32px; height: 32px;
+      background: var(--gray-100);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      transition: background var(--transition), color var(--transition);
+    }
+    .social-btn:hover { background: var(--blue); color: white; }
+
+    /* ============================================================
+       KONTAK SECTION
+    ============================================================ */
+    #kontak {
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #kontak::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 40%;
+      height: 100%;
+      background: var(--gray-50);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      box-shadow: var(--shadow-hover);
+      border: 1px solid var(--gray-200);
+      position: relative;
+      z-index: 1;
+    }
+    .contact-card h4 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-control:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+      outline: none;
+    }
+    .btn-submit {
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 13px 32px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      width: 100%;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-submit:hover { background: var(--emerald-dk); transform: translateY(-2px); color: white; }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .info-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .info-icon.blue { background: var(--emerald-lt); color: var(--emerald-dk); }
+    .info-icon.green { background: var(--emerald-lt); color: var(--emerald-dk); }
+    .info-icon.navy { background: #E8EDF5; color: var(--navy); }
+
+    .info-text h6 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+    .info-text p { font-size: 0.88rem; margin: 0; }
+    .info-text a { color: var(--gray-600); transition: color var(--transition); }
+    .info-text a:hover { color: var(--emerald); }
+
+    .coverage-tag {
+      display: inline-block;
+      background: var(--emerald-lt);
+      color: var(--emerald-dk);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin: 3px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 0 28px;
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 10px;
+    }
+    .footer-tagline { font-size: 0.85rem; margin-bottom: 20px; }
+    .footer-divider { border-color: rgba(255,255,255,0.08); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 24px;
+      font-size: 0.82rem;
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.5); transition: color var(--transition); }
+    .footer-links a:hover { color: white; }
+
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      transition: background var(--transition), color var(--transition);
+      margin-right: 6px;
+    }
+    .footer-social a:hover { background: var(--emerald); color: white; }
+
+    /* ============================================================
+       RESPONSIVE TWEAKS
+    ============================================================ */
+    @media (max-width: 991px) {
+      .section-pad { padding: 80px 0; }
+      .hero-title { font-size: 2.2rem; }
+      .hero-stats { gap: 24px; }
+      .hero-product-wrap { margin-top: 40px; }
+      #kontak::before { display: none; }
+      .price-highlight { padding: 36px 28px; }
+      
+      #mainNav {
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 1px 15px rgba(0,0,0,0.05);
+        padding-top: 15px;
+        padding-bottom: 15px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section-pad { padding: 60px 0; }
+      .hero-actions { flex-direction: column; gap: 12px; }
+      .btn-hero-primary, .btn-hero-secondary { width: 100%; text-align: center; }
+      .hero-title { font-size: 2rem; }
+      .hero-stats { gap: 16px; }
+      .navbar-brand { font-size: 1.1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 1.75rem; }
+      .hero-stat-num { font-size: 1.15rem; }
+      .section-title { font-size: 1.6rem; }
+      .hero-stats { 
+        display: grid; 
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 5px; 
+      }
+      .hero-stat-item { text-align: center; padding: 0 2px; border-right: 1px solid var(--gray-200); }
+      .hero-stat-item:last-child { border-right: none; }
+      .hero-stat-label { font-size: 0.65rem; }
+      .navbar-brand { font-size: 1.1rem; }
+    }
+
+    /* ============================================================
+       SCROLL PROGRESS BAR
+    ============================================================ */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--emerald);
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       SCROLL PROGRESS BAR
+  ============================================================ -->
+  <div id="progress-bar"></div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand" href="#beranda">
+        <span class="brand-dot"></span>
+        <span class="d-none d-sm-inline">Sauber Composter</span>
+        <span class="d-inline d-sm-none">Sauber</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+              aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#latar-belakang">Latar Belakang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#solusi-kami">Solusi Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cara-kerja">Cara Kerja</a></li>
+          <li class="nav-item"><a class="nav-link" href="#keunggulan">Keunggulan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tim">Tim</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link nav-cta" href="#kontak">Kontak</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION (#beranda)
+  ============================================================ -->
+  <section id="beranda">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container py-5" style="padding-top: 120px !important;">
+      <div class="row align-items-center gy-5">
+
+        <!-- Left: Text Content -->
+        <div class="col-lg-6">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              Solusi Cepat <span class="accent">Mengolah Sampah</span> Organik
+            </h1>
+            <p class="hero-sub">
+              Komposter cerdas berbasis teknologi digital dan IoT untuk rumah tangga urban modern.
+              Bebas bau, bebas ribet, dan dipantau otomatis 24/7.
+            </p>
+            <div class="hero-actions">
+              <a href="#kontak" class="btn-hero-primary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-bag-check-fill"></i>
+                Pre-Order Sekarang
+              </a>
+              <a href="#cara-kerja" class="btn-hero-secondary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-play-circle"></i>
+                Pelajari Cara Kerja
+              </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero-stats">
+              <div class="hero-stat-item">
+                <div class="hero-stat-num">25<span>kg</span></div>
+                <div class="hero-stat-label">Kapasitas Sampah</div>
+              </div>
+              <div class="hero-stat-item">
+                <div class="hero-stat-num">2<span>Minggu</span></div>
+                <div class="hero-stat-label">Kompos Matang</div>
+              </div>
+              <div class="hero-stat-item">
+                <div class="hero-stat-num">24<span>/7</span></div>
+                <div class="hero-stat-label">Monitoring IoT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Product Visual -->
+        <div class="col-lg-6">
+          <div class="hero-product-wrap">
+            <div class="hero-product-card">
+              
+              <div class="product-image-wrap">
+                <img src="image.png" alt="Sauber Composter" class="product-img-main" />
+              </div>
+              <div class="product-specs-strip">
+                <div class="spec-chip">
+                  <i class="bi bi-thermometer-half"></i>
+                  <span>Sensor Suhu</span>
+                </div>
+                <div class="spec-chip">
+                  <i class="bi bi-droplet-half"></i>
+                  <span>Kelembapan</span>
+                </div>
+                <div class="spec-chip">
+                  <i class="bi bi-telegram"></i>
+                  <span>Notifikasi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LATAR BELAKANG SECTION (#latar-belakang)
+  ============================================================ -->
+  <section id="latar-belakang" class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7 reveal">
+          <div class="section-label">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            Urgensi Masalah
+          </div>
+          <h2 class="section-title">Krisis Sampah Organik di Bali: Mengapa Ini Mendesak?</h2>
+          <p class="section-sub mx-auto">
+            Kebijakan baru dan kebiasaan warga menciptakan tantangan serius yang membutuhkan solusi segera.
+          </p>
+        </div>
+      </div>
+
+      <!-- Problem Cards -->
+      <div class="row g-4">
+        <div class="col-md-6 reveal reveal-delay-1">
+          <div class="problem-card h-100">
+            <div class="problem-icon danger">
+              <i class="bi bi-trash3-fill"></i>
+            </div>
+            <div class="stat-highlight red">65,4%</div>
+            <h5 class="mb-2" style="color: var(--navy); font-size: 1.05rem;">Warga Tidak Tahu Cara Mengompos</h5>
+            <p>
+              Lebih dari separuh warga urban tidak memiliki pengetahuan dan keterampilan yang memadai
+              untuk melakukan pengomposan mandiri dengan benar dan higienis.
+            </p>
+            <div class="mt-3 pt-3" style="border-top: 1px solid var(--gray-200);">
+              <small class="text-muted">
+                <i class="bi bi-bar-chart-fill me-1" style="color: var(--emerald);"></i>
+                Data Survei Warga Denpasar, 2024
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 reveal reveal-delay-2">
+          <div class="problem-card h-100">
+            <div class="problem-icon warning">
+              <i class="bi bi-wind"></i>
+            </div>
+            <div class="stat-highlight amber">46,2%</div>
+            <h5 class="mb-2" style="color: var(--navy); font-size: 1.05rem;">Terganggu Bau Busuk Metode Manual</h5>
+            <p>
+              Hampir setengah dari responden yang mencoba metode kompos konvensional mengalami
+              masalah bau busuk yang mengganggu kenyamanan rumah tangga dan tetangga.
+            </p>
+            <div class="mt-3 pt-3" style="border-top: 1px solid var(--gray-200);">
+              <small class="text-muted">
+                <i class="bi bi-bar-chart-fill me-1" style="color: #B45309;"></i>
+                Data Survei Warga Denpasar, 2024
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SOLUSI PRODUK SECTION (#solusi-kami)
+  ============================================================ -->
+  <section id="solusi-kami" class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7 reveal">
+          <div class="section-label">
+            <i class="bi bi-cpu-fill"></i>
+            Teknologi Kami
+          </div>
+          <h2 class="section-title">Sauber Composter: Canggih, Compact, dan Cerdas</h2>
+          <p class="section-sub mx-auto">
+            Didesain dengan presisi engineering untuk memberikan pengalaman pengomposan yang bersih,
+            otomatis, dan tanpa hambatan.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <!-- Features Grid -->
+        <div class="col-lg-8">
+          <div class="feature-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card reveal reveal-delay-1">
+              <div class="feature-icon-wrap">
+                <i class="bi bi-box-seam-fill"></i>
+              </div>
+              <h5>Kapasitas Ideal 25 kg</h5>
+              <p>Menampung hingga 25 kg sampah organik rumah tangga — ideal untuk keluarga 4–6 orang dalam satu siklus kompos.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card reveal reveal-delay-2">
+              <div class="feature-icon-wrap">
+                <i class="bi bi-shield-fill-check"></i>
+              </div>
+              <h5>Desain Anti-Bau Total</h5>
+              <p>Rangka kokoh tertutup rapat dengan pelapis seng aluminium elegan. Bau terperangkap sempurna, udara sekitar tetap segar.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card reveal reveal-delay-3">
+              <div class="feature-icon-wrap">
+                <i class="bi bi-thermometer-half"></i>
+              </div>
+              <h5>Sensor Suhu DS18B20</h5>
+              <p>Sensor suhu tahan air presisi tinggi memantau kondisi termal kompos real-time untuk memastikan proses dekomposisi optimal.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-card reveal reveal-delay-1">
+              <div class="feature-icon-wrap">
+                <i class="bi bi-droplet-fill"></i>
+              </div>
+              <h5>Sensor Kelembapan Cerdas</h5>
+              <p>Memastikan kadar air selalu berada di tingkat ideal untuk aktivitas mikroba, sehingga proses pengomposan berjalan maksimal.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="feature-card reveal reveal-delay-2">
+              <div class="feature-icon-wrap">
+                <i class="bi bi-cpu"></i>
+              </div>
+              <h5>Mikrokontroler NodeMCU ESP32</h5>
+              <p>Otak pemrosesan data IoT yang handal — menghubungkan semua sensor dan mengirimkan data ke platform monitoring secara nirkabel.</p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="feature-card reveal reveal-delay-3">
+              <div class="feature-icon-wrap">
+                <i class="bi bi-gear-wide-connected"></i>
+              </div>
+              <h5>Sistem Autopilot Penuh</h5>
+              <p>Pengaduk motor DC torsi tinggi dan kipas pendingin beroperasi otomatis. Tidak perlu campur tangan pengguna setiap hari.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing CTA -->
+        <div class="col-lg-4 reveal reveal-delay-2">
+          <div class="price-highlight">
+            <div class="price-tag">Harga Investasi</div>
+            <div class="price-amount">Rp2.900.000</div>
+            <div class="price-period">per unit · pembayaran sekali</div>
+
+            <ul class="price-features">
+              <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Perangkat Sauber Composter lengkap
+              </li>
+              <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Layanan onboarding & panduan penggunaan
+              </li>
+              <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Notifikasi real-time via bot Telegram
+              </li>
+              <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Program buy-back kompos hasil panen
+              </li>
+              <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Dukungan teknis via WhatsApp (SLA 1 jam)
+              </li>
+              <li>
+                <i class="bi bi-check-circle-fill"></i>
+                Garansi perangkat keras 12 bulan
+              </li>
+            </ul>
+
+            <a href="#kontak" class="btn-preorder d-block">
+              <i class="bi bi-bag-check me-2"></i>Pre-Order Sekarang
+            </a>
+
+            <p class="mt-3 mb-0" style="font-size: 0.78rem; color: rgba(255,255,255,0.4); position: relative; z-index: 1;">
+              *Pengiriman area Denpasar, Badung & Tabanan
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CARA KERJA SECTION (#cara-kerja)
+  ============================================================ -->
+  <section id="cara-kerja" class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7 reveal">
+          <div class="section-label">
+            <i class="bi bi-diagram-3-fill"></i>
+            Proses Simpel
+          </div>
+          <h2 class="section-title">4 Langkah Menuju Kompos Berkualitas</h2>
+          <p class="section-sub mx-auto">
+            Tidak ada proses rumit. Cukup masukkan sampah, biarkan Sauber bekerja, dan panen hasilnya.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Step 1 -->
+        <div class="col-sm-6 col-lg-3 reveal reveal-delay-1">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon">
+              <i class="bi bi-basket3-fill"></i>
+            </div>
+            <h5>Masukkan Sisa Makanan</h5>
+            <p>Buang sisa dapur, sayuran, dan buah ke dalam unit Sauber Composter. Tidak perlu pemilahan rumit.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="col-sm-6 col-lg-3 reveal reveal-delay-2">
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon">
+              <i class="bi bi-gear-wide-connected"></i>
+            </div>
+            <h5>Mesin Bekerja Otomatis</h5>
+            <p>Sensor memantau kondisi biologis. Pengaduk dan kipas aktif otomatis menjaga proses dekomposisi ideal.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="col-sm-6 col-lg-3 reveal reveal-delay-3">
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon">
+              <i class="bi bi-telegram"></i>
+            </div>
+            <h5>Notifikasi Real-Time</h5>
+            <p>Sistem mengirimkan update kondisi dan notifikasi siap panen via bot Telegram ke ponsel Anda.</p>
+
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="col-sm-6 col-lg-3 reveal reveal-delay-4">
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-icon">
+              <i class="bi bi-flower2"></i>
+            </div>
+            <h5>Panen Kompos Matang</h5>
+            <p>Dalam 2 minggu hingga 1 bulan, kompos berkualitas tinggi siap digunakan atau dijual kembali ke kami.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       KEUNGGULAN SECTION (#keunggulan)
+  ============================================================ -->
+  <section id="keunggulan" class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7 reveal">
+          <div class="section-label">
+            <i class="bi bi-award-fill"></i>
+            Keunggulan Kami
+          </div>
+          <h2 class="section-title">Lebih dari Sekadar<br />Komposter Biasa</h2>
+          <p class="section-sub mx-auto">
+            Kami membangun ekosistem ekonomi sirkular yang menguntungkan Anda dan melestarikan lingkungan.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <!-- Advantages List -->
+        <div class="col-lg-6">
+          <div class="d-flex flex-column gap-3">
+            <div class="advantage-item reveal reveal-delay-1">
+              <div class="adv-icon blue"><i class="bi bi-wifi"></i></div>
+              <div class="adv-text">
+                <h5>Monitoring IoT 24/7</h5>
+                <p>Pantau kondisi kompos kapan saja dan di mana saja melalui notifikasi Telegram tanpa perlu membuka aplikasi terpisah.</p>
+              </div>
+            </div>
+
+            <div class="advantage-item reveal reveal-delay-2">
+              <div class="adv-icon green"><i class="bi bi-wind"></i></div>
+              <div class="adv-text">
+                <h5>Zero Odor Technology</h5>
+                <p>Sistem sirkulasi udara tertutup dengan filter mencegah bau keluar. Aman diletakkan di dalam maupun luar ruangan.</p>
+              </div>
+            </div>
+
+            <div class="advantage-item reveal reveal-delay-3">
+              <div class="adv-icon blue"><i class="bi bi-lightning-charge-fill"></i></div>
+              <div class="adv-text">
+                <h5>Efisiensi Energi Tinggi</h5>
+                <p>Komponen motor dan sensor beroperasi pada daya rendah. Konsumsi listrik setara lampu LED 5W untuk operasional 24 jam.</p>
+              </div>
+            </div>
+
+            <div class="advantage-item reveal reveal-delay-4">
+              <div class="adv-icon green"><i class="bi bi-people-fill"></i></div>
+              <div class="adv-text">
+                <h5>Onboarding & Customer Success</h5>
+                <p>Tim kami mendampingi Anda dari hari pertama — instalasi, pengaturan bot, hingga panen pertama yang berhasil.</p>
+              </div>
+            </div>
+
+            <div class="advantage-item reveal">
+              <div class="adv-icon blue"><i class="bi bi-shield-check"></i></div>
+              <div class="adv-text">
+                <h5>Garansi & Dukungan Teknis</h5>
+                <p>Garansi perangkat keras 12 bulan dan dukungan teknis via WhatsApp dengan SLA respons 1 jam pada hari kerja.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buy-Back Program -->
+        <div class="col-lg-6 reveal reveal-delay-2">
+          <div class="buyback-card">
+            <div class="section-label" style="margin-bottom: 14px;">
+              <i class="bi bi-arrow-repeat"></i>
+              Ekonomi Sirkular
+            </div>
+            <h3>Program Buy-Back Kompos</h3>
+            <p>
+              Tidak tahu harus menggunakan kompos untuk apa? Tidak masalah. Kami siap membeli kembali
+              kompos hasil panen Anda dengan harga yang fair — mengubah sampah rumah tangga menjadi
+              penghasilan tambahan.
+            </p>
+
+            <div class="buyback-steps">
+              <div class="buyback-step">
+                <div class="buyback-num">1</div>
+                <p><strong>Panen kompos</strong> matang dari unit Sauber sesuai notifikasi bot Telegram Anda.</p>
+              </div>
+              <div class="buyback-step">
+                <div class="buyback-num">2</div>
+                <p><strong>Hubungi tim kami</strong> via WhatsApp dan jadwalkan pengambilan di lokasi Anda.</p>
+              </div>
+              <div class="buyback-step">
+                <div class="buyback-num">3</div>
+                <p><strong>Terima pembayaran</strong> langsung setelah proses pengecekan kualitas kompos selesai.</p>
+              </div>
+            </div>
+
+            <div class="mt-4 p-3 rounded-3" style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2);">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-patch-check-fill" style="font-size: 2rem; color: var(--emerald);"></i>
+                <div>
+                  <div style="font-weight: 700; color: var(--navy); font-size: 0.9rem;">Kompos Tersertifikasi Organik</div>
+                  <div style="font-size: 0.82rem; color: var(--gray-600);">Produk kompos Anda akan digunakan untuk pertanian organik dan penghijauan kota di Bali.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TIM SECTION (#tim)
+  ============================================================ -->
+  <section id="tim" class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7 reveal">
+          <div class="section-label">
+            <i class="bi bi-people-fill"></i>
+            Orang di Balik Sauber
+          </div>
+          <h2 class="section-title">Tim yang Membangun Masa Depan yang Lebih Hijau</h2>
+          <p class="section-sub mx-auto">
+            Kami adalah tim muda multidisiplin yang berkomitmen menyelesaikan masalah sampah organik
+            dengan pendekatan teknologi.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Team Member 1: CEO -->
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-1">
+          <div class="team-card">
+            <div class="team-img-wrap">
+              <img
+                src="sayid.png"
+                alt="Muhamad Sayid Amanulloh"
+                style="height: 105%; object-position: center 25%;"
+              />
+              <div class="team-role-badge">CEO & Hardware Engineer</div>
+            </div>
+            <div class="team-body">
+              <h5>Muhamad Sayid Amanulloh</h5>
+              <p>Memimpin visi produk dan bertanggung jawab atas desain, fabrikasi, dan integrasi seluruh perangkat keras Sauber Composter.</p>
+              <div class="team-social">
+                <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="social-btn"><i class="bi bi-github"></i></a>
+                <a href="#" class="social-btn"><i class="bi bi-envelope-fill"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 2: Market Analyst -->
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-2">
+          <div class="team-card">
+            <div class="team-img-wrap">
+              <img
+                src="maftuf.png"
+                alt="Maftuh Ahnan Afriyandi"
+                style="height: 90%;"
+              />
+              <div class="team-role-badge">Market Analyst</div>
+            </div>
+            <div class="team-body">
+              <h5>Maftuh Ahnan Afriyandi</h5>
+              <p>Menganalisis tren pasar, perilaku konsumen, dan peluang bisnis untuk memastikan Sauber hadir sebagai solusi yang tepat sasaran.</p>
+              <div class="team-social">
+                <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="social-btn"><i class="bi bi-envelope-fill"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 3: Programmer -->
+        <div class="col-sm-6 col-lg-4 reveal reveal-delay-3">
+          <div class="team-card">
+            <div class="team-img-wrap">
+              <img
+                src="dananjaya.png"
+                alt="I Made Dananjaya Dwi Pradnyana"
+                style="height: 80%;"
+              />
+              <div class="team-role-badge">Programmer & IT Support</div>
+            </div>
+            <div class="team-body">
+              <h5>I Made Dananjaya Dwi Pradnyana</h5>
+              <p>Mengembangkan firmware ESP32, integrasi bot Telegram, dan sistem monitoring IoT yang menjadi jantung dari Sauber Composter.</p>
+              <div class="team-social">
+                <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="social-btn"><i class="bi bi-github"></i></a>
+                <a href="#" class="social-btn"><i class="bi bi-envelope-fill"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       KONTAK SECTION (#kontak)
+  ============================================================ -->
+  <section id="kontak" class="section-pad">
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7 reveal">
+          <div class="section-label">
+            <i class="bi bi-chat-dots-fill"></i>
+            Hubungi Kami
+          </div>
+          <h2 class="section-title">Siap Pre-Order atau<br />Punya Pertanyaan?</h2>
+          <p class="section-sub mx-auto">
+            Tim kami siap membantu Anda. Isi formulir di bawah atau hubungi kami langsung via WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-5 align-items-start">
+        <!-- Contact Form -->
+        <div class="col-lg-7 reveal reveal-delay-1">
+          <div class="contact-card">
+            <h4>Kirim Pesan kepada Kami</h4>
+            <p class="mb-4" style="font-size: 0.88rem;">Kami akan merespons dalam waktu 1 jam pada hari dan jam kerja.</p>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" class="form-control" placeholder="Contoh: Budi Santoso" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Nomor WhatsApp</label>
+                <input type="tel" class="form-control" placeholder="Contoh: 0812-xxxx-xxxx" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Alamat Email</label>
+                <input type="email" class="form-control" placeholder="email@contoh.com" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Topik Pesan</label>
+                <select class="form-control">
+                  <option value="">Pilih topik pesan...</option>
+                  <option>Pre-Order Sauber Composter</option>
+                  <option>Pertanyaan Produk</option>
+                  <option>Program Buy-Back Kompos</option>
+                  <option>Kemitraan & Kerjasama</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Pesan Anda</label>
+                <textarea class="form-control" rows="4"
+                  placeholder="Tuliskan pertanyaan atau ketertarikan Anda di sini..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="button" class="btn-submit" onclick="handleSubmit(this)">
+                  <i class="bi bi-send-fill me-2"></i>Kirim Pesan
+                </button>
+              </div>
+            </div>
+
+            <div id="form-success" class="mt-3 p-3 rounded-3" style="display:none; background: var(--emerald-lt); border: 1px solid var(--emerald);">
+              <i class="bi bi-check-circle-fill me-2" style="color: var(--emerald);"></i>
+              <strong style="color: var(--emerald-dk);">Pesan berhasil dikirim!</strong>
+              <span style="color: var(--gray-600); font-size: 0.88rem;"> Tim kami akan menghubungi Anda segera.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-lg-5 reveal reveal-delay-2">
+          <div class="info-item">
+            <div class="info-icon green">
+              <i class="bi bi-whatsapp"></i>
+            </div>
+            <div class="info-text">
+              <h6>WhatsApp (Respons Cepat)</h6>
+              <p>Hubungi kami langsung untuk respons tercepat.<br />
+                <a href="https://wa.me/6281234567890" target="_blank">
+                  <strong style="color: var(--emerald-dk);">+62 812-3456-7890</strong>
+                </a>
+              </p>
+              <span class="coverage-tag"><i class="bi bi-clock me-1"></i>SLA Respons: 1 Jam</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon blue">
+              <i class="bi bi-envelope-fill"></i>
+            </div>
+            <div class="info-text">
+              <h6>Email</h6>
+              <p><a href="mailto:hello@saubercomposter.id">hello@saubercomposter.id</a></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon navy">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div class="info-text">
+              <h6>Area Layanan</h6>
+              <p>Cakupan pengiriman dan instalasi:</p>
+              <div class="mt-2">
+                <span class="coverage-tag">Denpasar</span>
+                <span class="coverage-tag">Badung</span>
+                <span class="coverage-tag">Tabanan</span>
+              </div>
+              <p class="mt-2"><small>Bali, Indonesia</small></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon green">
+              <i class="bi bi-telegram"></i>
+            </div>
+            <div class="info-text">
+              <h6>Telegram Bot</h6>
+              <p>Monitoring IoT otomatis via bot Telegram setelah pembelian unit.</p>
+              <a href="#" class="coverage-tag" style="display: inline-block; margin-top: 6px;">
+                <i class="bi bi-robot me-1"></i>@SauberCompostBot
+              </a>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="p-4 rounded-3" style="background: var(--gray-50); border: 1px solid var(--gray-200);">
+            <h6 style="font-size: 0.82rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;">
+              <i class="bi bi-clock me-2" style="color: var(--blue);"></i>Jam Operasional Tim
+            </h6>
+            <div class="d-flex justify-content-between mb-1">
+              <span style="font-size: 0.85rem;">Senin – Jumat</span>
+              <strong style="font-size: 0.85rem;">08:00 – 17:00 WITA</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span style="font-size: 0.85rem;">Sabtu</span>
+              <strong style="font-size: 0.85rem;">09:00 – 14:00 WITA</strong>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span style="font-size: 0.85rem;">Minggu & Hari Libur</span>
+              <span style="font-size: 0.85rem; color: var(--gray-400);">Tutup</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <!-- Brand Column -->
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+            <span style="color: var(--emerald);">●</span> Sauber Composter
+          </div>
+          <div class="footer-tagline">
+            Komposter cerdas berbasis IoT untuk rumah tangga urban yang modern dan bertanggung jawab terhadap lingkungan.
+          </div>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6 col-12 mt-4 mt-lg-0">
+          <div style="font-weight: 600; color: white; font-size: 0.85rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.06em;">
+            Navigasi
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <a href="#beranda" style="color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Beranda</a>
+            <a href="#latar-belakang" style="color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Latar Belakang</a>
+            <a href="#solusi-kami" style="color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Solusi Kami</a>
+            <a href="#cara-kerja" style="color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Cara Kerja</a>
+            <a href="#keunggulan" style="color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Keunggulan</a>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-lg-3 col-md-6 col-12 mt-4 mt-lg-0">
+          <div style="font-weight: 600; color: white; font-size: 0.85rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.06em;">
+            Produk
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <span style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">Kapasitas: 25 kg</span>
+            <span style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">Kompos dalam 2–4 minggu</span>
+            <span style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">IoT via NodeMCU ESP32</span>
+            <span style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">Notifikasi Telegram Bot</span>
+            <span style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">Harga: Rp2.900.000/unit</span>
+          </div>
+        </div>
+
+        <!-- CTA Column -->
+        <div class="col-lg-3 col-md-6">
+          <div style="font-weight: 600; color: white; font-size: 0.85rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.06em;">
+            Mulai Sekarang
+          </div>
+          <p style="font-size: 0.84rem; margin-bottom: 16px;">
+            Jadilah bagian dari gerakan pengelolaan sampah organik yang cerdas dan berkelanjutan.
+          </p>
+          <a href="#kontak" class="btn-preorder" style="display: block; text-align: center;">
+            <i class="bi bi-bag-check me-2"></i>Pre-Order
+          </a>
+          <a href="https://wa.me/6281234567890" target="_blank"
+            class="d-flex align-items-center justify-content-center gap-2 mt-3 py-2 px-4 rounded-3"
+            style="background: rgba(37,211,102,0.15); border: 1px solid rgba(37,211,102,0.3); color: #4ADE80; font-size: 0.85rem; font-weight: 600;">
+            <i class="bi bi-whatsapp"></i> WhatsApp Kami
+          </a>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <div style="font-size: 0.82rem;">
+          &copy; 2026 <strong style="color: rgba(255,255,255,0.7);">Sauber Composter</strong>. Hak cipta dilindungi undang-undang.
+        </div>
+        <div class="footer-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+          <a href="#">FAQ</a>
+        </div>
+        <div style="font-size: 0.78rem; color: rgba(255,255,255,0.3);">
+          Dibuat dengan <span style="color: var(--emerald);">♥</span> di Bali, Indonesia
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ============================================================
+       NAVBAR: Transparent → Solid on Scroll
+    ============================================================ */
+    const mainNav = document.getElementById('mainNav');
+
+    function updateNav() {
+      if (window.scrollY > 60) {
+        mainNav.classList.add('scrolled');
+      } else {
+        mainNav.classList.remove('scrolled');
+      }
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav(); // initial check
+
+    /* ============================================================
+       SCROLL PROGRESS BAR
+    ============================================================ */
+    const progressBar = document.getElementById('progress-bar');
+
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    /* ============================================================
+       SCROLL REVEAL (Intersection Observer)
+    ============================================================ */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // animate once
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ============================================================
+       SMOOTH SCROLLING for Nav Links
+    ============================================================ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const navHeight = mainNav.offsetHeight;
+          const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
+          window.scrollTo({ top: targetPos, behavior: 'smooth' });
+
+          // Close mobile menu if open
+          const navbarCollapse = document.getElementById('navbarMenu');
+          if (navbarCollapse.classList.contains('show')) {
+            bootstrap.Collapse.getInstance(navbarCollapse)?.hide();
+          }
+        }
+      });
+    });
+
+    /* ============================================================
+       ACTIVE NAV LINK on Scroll (Scrollspy)
+    ============================================================ */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+
+    function updateActiveLink() {
+      const scrollPos = window.scrollY + mainNav.offsetHeight + 80;
+      let current = '';
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.style.fontWeight = '';
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.fontWeight = '700';
+        }
+      });
+    }
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+
+    /* ============================================================
+       FORM SUBMIT HANDLER (UI Demo)
+    ============================================================ */
+    function handleSubmit(btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Mengirim...';
+      btn.style.opacity = '0.7';
+
+      setTimeout(() => {
+        btn.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      }, 1800);
+    }
+
+    /* ============================================================
+       ANIMATED COUNTER for Hero Stats
+    ============================================================ */
+    function animateCounter(element, target, suffix, duration) {
+      const start = 0;
+      const increment = target / (duration / 16);
+      let current = start;
+
+      const update = () => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          element.textContent = target + suffix;
+          return;
+        }
+        element.textContent = Math.floor(current) + suffix;
+        requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    // Trigger stats animation when hero is visible
+    const heroStats = document.querySelector('.hero-stats');
+    let statsAnimated = false;
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          const nums = document.querySelectorAll('.hero-stat-num');
+          // We use data from the HTML directly, so just add a gentle fade-in
+          nums.forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+              el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+              el.style.opacity = '1';
+              el.style.transform = 'none';
+            }, i * 150);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    if (heroStats) statsObserver.observe(heroStats);
+  </script>
+</body>
+</html>
